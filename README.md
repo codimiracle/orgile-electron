@@ -10,6 +10,14 @@
 
 批次日志为 JSONL + CSV 双格式、逐条即时落盘：异常退出后仍可依据批次记录完整撤销。
 
+## 界面截图
+
+![整理预览：扫描统计卡片与按分类分组预览](docs/ui-preview.png)
+
+![设置页：基本设置](docs/ui-settings.png)
+
+![设置页：识别规则管理（folder_rules）](docs/ui-rules.png)
+
 ## 快速开始
 
 环境要求：Node.js 18+（开发与测试使用 Node 24）。
@@ -124,10 +132,11 @@
       验收测试记录.md           由 acceptance.js 生成
       smoke-result.json         冒烟自检结果
       smoke-*.png               冒烟截图
+      ui-*.png                  界面截图（README 配图，无头 Chrome 探针重生成）
 
 ## 许可
 
-MIT License
+MIT License（package.json 声明 `"license": "MIT"`；全文见本目录 LICENSE）。
 
 ## 版本
 
