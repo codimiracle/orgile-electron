@@ -1,23 +1,26 @@
 # 一级目录自动整理工具（Orgile）—— Electron 桌面版
 
-与根目录 Python 版功能一致的桌面应用，基于 Electron 33；
-并新增 **识别规则管理（folder_rules）**：文件夹的游戏/软件特征不再硬编码，
+基于 Electron 33 的桌面应用：选择一个目录后，自动识别该目录下的一级子文件与子文件夹，
+按“软件、游戏、视频、音乐、图片、文档、压缩包、其他”等分类建立文件夹并移动归类。
+支持预览、手动调整分类、冲突处理、执行撤销与批次日志；不联网，不删除、不覆盖已有文件。
+
+内置 **识别规则管理（folder_rules）**：文件夹的游戏/软件特征不再硬编码，
 随配置持久化，可在设置页增删改、启停、恢复默认，支持“同名干配对”规则
 （如目录内同时存在“名称.exe”与“名称_Data”即判定为 Unity 游戏）。
 
-批次日志格式与 Python 版完全兼容（两版可互相读取对方的批次记录进行撤销）。
+批次日志为 JSONL + CSV 双格式、逐条即时落盘：异常退出后仍可依据批次记录完整撤销。
 
 ## 快速开始
 
 环境要求：Node.js 18+（开发与测试使用 Node 24）。
 
-    cd electron
-    npm install --ignore-scripts --registry=https://registry.npmmirror.com --cache ..\.npm-cache
+    npm install --ignore-scripts --registry=https://registry.npmmirror.com
     node fetch-electron-binary.js     # 下载 Electron 二进制（含 SHA256 校验，可重复执行）
 
 若 fetch 脚本未自动解压（部分环境限制脚本派生），手动解压：
 
-    将 .electron-cache 中的 zip 解压到 node_modules\electron\dist，
+    将 fetch 脚本下载的 zip（缓存目录以脚本顶部 CACHE 常量为准，
+    可用 ELECTRON_CACHE 环境变量指定）解压到 node_modules\electron\dist，
     并在 node_modules\electron\path.txt 写入 electron.exe
 
 启动与运行：
@@ -59,7 +62,7 @@
 
 设置页“识别规则管理”区可增删改/启停/恢复默认；默认为 13 条 glob 特征
 （Unity/Unreal/Godot/Ren'Py/RPG Maker/Steam）+ 1 条 Unity 配对规则。
-规则目标分类必须为已存在的分类；游戏层规则优先级遵循 F11（高于软件特征与扩展名）。
+规则目标分类必须为已存在的分类；游戏层规则优先级高于软件特征与扩展名。
 
 ## 项目结构
 
@@ -68,7 +71,7 @@
     preload.js                  contextBridge 暴露 window.orgile API
     cli.js                      命令行入口（scan/run/undo/logs）
     fetch-electron-binary.js    Electron 二进制下载与校验
-    LICENSE                     MIT 许可全文（与仓库根一致）
+    LICENSE                     MIT 许可全文
     .gitignore                  本目录自足忽略规则（node_modules/缓存/构建产物/探针截图）
     engine/
       defaults.js               默认分类、默认识别规则（唯一事实来源）
@@ -78,7 +81,7 @@
       planner.js                整理方案生成（预览、冲突检测、统计）
       executor.js               执行移动（进度、取消、失败隔离）
       undo.js                   撤销
-      logstore.js               批次记录与活动日志（JSONL/CSV，与 Python 版兼容）
+      logstore.js               批次记录与活动日志（JSONL/CSV，逐条即时落盘）
       paths.js                  应用数据目录
     index.html                      Vite 入口（含 CSP meta）
     vite.config.mjs                 Vite 构建：base './'、IIFE 单文件、
@@ -124,12 +127,12 @@
 
 ## 许可
 
-MIT License（package.json 声明 `"license": "MIT"`；全文见本目录 LICENSE，与仓库根一致）。
+MIT License（package.json 声明 `"license": "MIT"`；全文见本目录 LICENSE）。
 
 ## 版本
 
-v1.0.0 —— 对应需求说明书 V1.0；另含新需求“识别规则管理”（Electron 版先行，Python 版未同步）。
+v1.0.0 —— 功能覆盖目录扫描、分类预览、手动调整、冲突处理、执行、撤销、
+日志与设置管理，并内置识别规则管理（folder_rules）。
 
-渲染层已迁移 React 19 + shadcn/ui（Radix 原语 + Tailwind v3 + Vite 8/Rolldown）；
-产物为 IIFE 单文件（兼容 file://），功能与旧原生渲染层一致，
-另新增 tests/renderer.test.js（jsdom 功能测试）。
+渲染层为 React 19 + shadcn/ui（Radix 原语 + Tailwind v3 + Vite 8/Rolldown 构建）；
+产物为 IIFE 单文件（兼容 file:// 直接打开）；另有 tests/renderer.test.js（jsdom 功能测试）。
