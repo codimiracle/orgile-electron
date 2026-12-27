@@ -1,0 +1,11 @@
+# electron/ 自足忽略规则（与根 .gitignore 同语义；本目录独立拆分/发布/打包时仍可用）
+
+# 依赖与本地缓存
+node_modules/
+.electron-cache/
+
+# 渲染层构建产物（npm run build:web 由 src/ 生成；main.js 运行时加载该目录）
+dist/
+
+# 探针截图（可再生验证产物）
+tests/_*.png
