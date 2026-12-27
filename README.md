@@ -127,7 +127,7 @@
 
 ## 许可
 
-MIT License（package.json 声明 `"license": "MIT"`；全文见本目录 LICENSE）。
+MIT License
 
 ## 版本
 
